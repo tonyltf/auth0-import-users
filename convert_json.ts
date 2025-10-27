@@ -30,8 +30,10 @@ async function convertJsonLinesTojsonArray(inputPath: string, outputPath: string
     writer.close();
     inputFile.close();
 
-    console.log(`✅ Successfully converted ${inputPath} to a valid JSON array at ${outputPath}`);
-
+    console.log(`✅ Successfully converted ${inputPath} to a valid JSON array${outputPath}`);
+    console.log('\nNext step - add metadata for Analyse access and create import job');
+    console.log(`jq 'map(. +{app_metadata: {analyse_access: true} })' ${outputPath} > output.json`);
+    console.log('deno --allow-env --allow-net --env import_users.ts --file output.json');
   } catch (error) {
     console.error(`❌ Error processing file:`, error);
   }

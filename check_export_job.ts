@@ -78,6 +78,8 @@ async function downloadExportedFile(url: string, fileName: string) {
         await response.body.pipeTo(file.writable);
 
         console.log(`\n✅ File successfully downloaded and saved as: ${fileName}`);
+        console.log('\nNext step - extract json file and convert JSON into correct format:');
+        console.log(`gunzip ${fileName} && deno run --allow-read --allow-write convert_json.ts --file ${fileName.replace('.gz', '')}`);
         return true;
 
     } catch (error) {

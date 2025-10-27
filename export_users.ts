@@ -119,7 +119,8 @@ async function main() {
   if (jobDetails) {
     console.log("\n✅ Successfully created user export job!");
     console.log("Job Details:", jobDetails);
-    console.log("\nUse the 'id' from above to check the job status and download the results.");
+    console.log("\nNext step - run the following command to job status and download the results:");
+    console.log(`deno --allow-env --env --allow-net check_export_job.ts --job-id ${jobDetails.id}`)
   }
 }
 

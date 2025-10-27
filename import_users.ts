@@ -57,6 +57,8 @@ async function main() {
     if (response.ok) {
         console.log("\n✅ User import job created successfully!");
         console.log("Job Details:", responseData);
+        console.log("\nNext step - check import job and fix duplicated users");
+        console.log(`deno --allow-env --allow-net --env check_import_job.ts --job-id ${responseData.id}`);
     } else {
         console.error("\n❌ Failed to create user import job.");
         console.error("API Response:", responseData);
